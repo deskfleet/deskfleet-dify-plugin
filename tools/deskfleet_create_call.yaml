@@ -1,0 +1,116 @@
+identity:
+  name: deskfleet_create_call
+  author: deskfleet
+  label:
+    en_US: Create Deskfleet Call
+    zh_Hans: 创建 Deskfleet Call
+description:
+  human:
+    en_US: Start a Deskfleet Call so one or more coding bots work on a task, such as reviewing a pull request at an exact commit.
+    zh_Hans: 发起 Deskfleet Call，让一个或多个编码机器人处理任务，例如按精确提交评审 Pull Request。
+  llm: >-
+    Start a new owner-away coding-bot Call and return its callId and callUrl. For an
+    exact-commit pull-request review, first call deskfleet_resolve_pull_request and provide
+    both pullRequestUrl and expectedHeadSha; omit both for an unbound Call. Use
+    deskfleet_send_turn for follow-ups, not this tool. Creating a Call is not idempotent.
+parameters:
+  - name: title
+    type: string
+    required: true
+    label:
+      en_US: Title
+      zh_Hans: 标题
+    human_description:
+      en_US: Short human-readable title for the Call, 1-120 characters.
+      zh_Hans: Call 的简短人类可读标题，1-120 个字符。
+    llm_description: Short human-readable title for the Call, 1-120 characters.
+    form: llm
+  - name: objective
+    type: string
+    required: true
+    label:
+      en_US: Objective
+      zh_Hans: 目标
+    human_description:
+      en_US: What the selected bots should accomplish, including acceptance criteria and the evidence to return. 1-4000 characters.
+      zh_Hans: 机器人需要完成的目标，包括验收标准与需要返回的证据。1-4000 个字符。
+    llm_description: What the selected bots should accomplish, including acceptance criteria and the evidence to return. 1-4000 characters.
+    form: llm
+  - name: pullRequestUrl
+    type: string
+    required: false
+    label:
+      en_US: Pull request URL
+      zh_Hans: Pull Request 链接
+    human_description:
+      en_US: Full GitHub pull request URL. Provide together with expectedHeadSha for an exact-commit review; leave both empty for an unbound Call.
+      zh_Hans: 完整的 GitHub Pull Request 链接。精确提交评审时需与 expectedHeadSha 一起填写；普通 Call 请两者都留空。
+    llm_description: Full GitHub pull request URL. Provide together with expectedHeadSha for an exact-commit review; omit both for an unbound Call.
+    form: llm
+  - name: expectedHeadSha
+    type: string
+    required: false
+    label:
+      en_US: Expected head SHA
+      zh_Hans: 期望的 head SHA
+    human_description:
+      en_US: 40-character Git commit SHA that the pull request head must still match, from deskfleet_resolve_pull_request. Provide with pullRequestUrl.
+      zh_Hans: 40 位 Git 提交 SHA，PR head 必须仍指向该提交，来自 deskfleet_resolve_pull_request。需与 pullRequestUrl 一起填写。
+    llm_description: 40-character Git commit SHA that the pull request head must still match, taken from deskfleet_resolve_pull_request. Provide with pullRequestUrl.
+    form: llm
+  - name: runtimeIds
+    type: string
+    required: false
+    label:
+      en_US: Runtime IDs
+      zh_Hans: 机器人 Runtime ID
+    human_description:
+      en_US: Bots to include, as runtime IDs returned by deskfleet_list_bots separated by commas (up to 8). Leave empty to let Deskfleet choose eligible bots.
+      zh_Hans: 要参与的机器人 runtime ID，来自 deskfleet_list_bots，用逗号分隔（最多 8 个）。留空则由 Deskfleet 自动选择可用机器人。
+    llm_description: Comma-separated runtime IDs from deskfleet_list_bots (up to 8). Omit to let Deskfleet choose eligible bots.
+    form: llm
+  - name: coordinationMode
+    type: select
+    required: false
+    label:
+      en_US: Coordination mode
+      zh_Hans: 协作模式
+    human_description:
+      en_US: broadcast lets every selected bot answer independently; coordinated lets bots build on one another. Leave empty for the Deskfleet default.
+      zh_Hans: broadcast 让每个机器人独立作答；coordinated 让机器人互相接力。留空使用 Deskfleet 默认值。
+    llm_description: broadcast lets every selected bot answer independently; coordinated lets bots build on one another. Omit for the server default.
+    options:
+      - value: broadcast
+        label:
+          en_US: broadcast
+          zh_Hans: broadcast
+      - value: coordinated
+        label:
+          en_US: coordinated
+          zh_Hans: coordinated
+    form: llm
+  - name: continuesCallId
+    type: string
+    required: false
+    label:
+      en_US: Continues Call ID
+      zh_Hans: 续接的 Call ID
+    human_description:
+      en_US: Existing Call ID (call_...) to continue with its context. Leave empty to start an independent Call.
+      zh_Hans: 要续接上下文的已有 Call ID（call_...）。留空则发起独立 Call。
+    llm_description: Existing Call ID (call_...) to continue with its context. Omit to start an independent Call.
+    form: llm
+  - name: ownerAwayUntil
+    type: string
+    required: false
+    label:
+      en_US: Owner away until
+      zh_Hans: 所有者离开截止时间
+    human_description:
+      en_US: Optional timestamp or duration string describing when the owner returns, used by the owner-away policy, for example 2026-12-12T09:00:00+08:00.
+      zh_Hans: 可选的返回时间或时长字符串，用于 owner-away 策略，例如 2026-12-12T09:00:00+08:00。
+    llm_description: Optional timestamp or duration string describing when the owner returns, used by the owner-away policy, for example 2026-12-12T09:00:00+08:00.
+    form: llm
+extra:
+  python:
+    source: tools/deskfleet_create_call.py

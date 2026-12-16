@@ -1,0 +1,37 @@
+identity:
+  author: deskfleet
+  name: deskfleet
+  label:
+    en_US: Deskfleet
+    zh_Hans: Deskfleet
+  description:
+    en_US: Coding-bot Calls across machines: exact-commit pull-request review, cross-checks, and multi-bot coordination.
+    zh_Hans: 跨机器运行编码机器人 Call：精确提交的 PR 评审、交叉验证与多机器人协作。
+  icon: icon.png
+  tags:
+    - productivity
+    - utilities
+tools:
+  - tools/deskfleet_list_bots.yaml
+  - tools/deskfleet_resolve_pull_request.yaml
+  - tools/deskfleet_create_call.yaml
+  - tools/deskfleet_send_turn.yaml
+  - tools/deskfleet_get_call.yaml
+  - tools/deskfleet_end_call.yaml
+extra:
+  python:
+    source: provider/deskfleet.py
+credentials_for_provider:
+  deskfleet_token:
+    type: secret-input
+    required: true
+    label:
+      en_US: Deskfleet automation token
+      zh_Hans: Deskfleet 自动化 Token
+    placeholder:
+      en_US: dot_oat_...
+      zh_Hans: dot_oat_...
+    help:
+      en_US: Owner automation token from Deskfleet -> Account -> Automation tokens (dot_oat_...). It is sent only to app.deskfleet.dev.
+      zh_Hans: 在 Deskfleet -> Account -> Automation tokens 生成的所有者自动化 Token（dot_oat_...），仅发送至 app.deskfleet.dev。
+    url: https://app.deskfleet.dev

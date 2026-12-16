@@ -1,0 +1,29 @@
+identity:
+  name: deskfleet_resolve_pull_request
+  author: deskfleet
+  label:
+    en_US: Resolve Deskfleet pull request
+    zh_Hans: 解析 Deskfleet Pull Request
+description:
+  human:
+    en_US: Resolve a GitHub pull request URL to its repository and current head commit SHA for an exact-commit review.
+    zh_Hans: 将 GitHub Pull Request 链接解析为仓库与当前 head 提交 SHA，用于精确提交评审。
+  llm: >-
+    Read-only GitHub lookup. Resolves a pull request URL to its repository and current
+    head SHA. Use the returned headSha as expectedHeadSha when creating an exact-commit
+    review Call with deskfleet_create_call; this tool does not modify the pull request.
+parameters:
+  - name: pullRequestUrl
+    type: string
+    required: true
+    label:
+      en_US: Pull request URL
+      zh_Hans: Pull Request 链接
+    human_description:
+      en_US: Full GitHub pull request URL, for example https://github.com/owner/repo/pull/123.
+      zh_Hans: 完整的 GitHub Pull Request 链接，例如 https://github.com/owner/repo/pull/123。
+    llm_description: Full GitHub pull request URL, for example https://github.com/owner/repo/pull/123.
+    form: llm
+extra:
+  python:
+    source: tools/deskfleet_resolve_pull_request.py

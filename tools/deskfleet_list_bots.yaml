@@ -1,0 +1,17 @@
+identity:
+  name: deskfleet_list_bots
+  author: deskfleet
+  label:
+    en_US: List Deskfleet bots
+    zh_Hans: 列出 Deskfleet 机器人
+description:
+  human:
+    en_US: List the coding bots available to your Deskfleet account, including availability, provider health and call eligibility.
+    zh_Hans: 列出当前 Deskfleet 账户可用的编码机器人，包括可用性、模型提供方健康状态与是否可发起 Call。
+  llm: >-
+    Read-only discovery step. Lists the Deskfleet bots available to this owner token,
+    including availability, provider health and call eligibility. Call this before
+    deskfleet_create_call to choose runtimeIds; it does not create or modify a Call.
+extra:
+  python:
+    source: tools/deskfleet_list_bots.py

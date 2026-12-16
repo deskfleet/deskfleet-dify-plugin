@@ -1,0 +1,29 @@
+identity:
+  name: deskfleet_end_call
+  author: deskfleet
+  label:
+    en_US: End Deskfleet Call
+    zh_Hans: 结束 Deskfleet Call
+description:
+  human:
+    en_US: Irreversibly end an active Deskfleet Call and cancel remaining work.
+    zh_Hans: 不可逆地结束一个进行中的 Deskfleet Call，并取消剩余工作。
+  llm: >-
+    Irreversibly end an active Call and cancel remaining work. Use only when stopping the
+    Call; this cannot be undone and does not return answers. Use deskfleet_get_call first
+    if the verdict is still needed.
+parameters:
+  - name: callId
+    type: string
+    required: true
+    label:
+      en_US: Call ID
+      zh_Hans: Call ID
+    human_description:
+      en_US: Call ID to end, for example call_0123456789abcdef0123456789abcdef.
+      zh_Hans: 要结束的 Call ID，例如 call_0123456789abcdef0123456789abcdef。
+    llm_description: Call ID to end.
+    form: llm
+extra:
+  python:
+    source: tools/deskfleet_end_call.py

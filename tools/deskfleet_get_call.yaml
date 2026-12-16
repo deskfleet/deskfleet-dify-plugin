@@ -1,0 +1,29 @@
+identity:
+  name: deskfleet_get_call
+  author: deskfleet
+  label:
+    en_US: Get Deskfleet Call
+    zh_Hans: 查看 Deskfleet Call
+description:
+  human:
+    en_US: Read a Deskfleet Call's status, participant answers and structured verdict.
+    zh_Hans: 读取 Deskfleet Call 的状态、参与者回答与结构化结论。
+  llm: >-
+    Read-only status check for an existing Call. Returns state, participant answers and
+    the structured verdict; poll until verdict is no longer pending. This tool does not
+    send work or change the Call.
+parameters:
+  - name: callId
+    type: string
+    required: true
+    label:
+      en_US: Call ID
+      zh_Hans: Call ID
+    human_description:
+      en_US: Call ID to inspect, for example call_0123456789abcdef0123456789abcdef.
+      zh_Hans: 要查看的 Call ID，例如 call_0123456789abcdef0123456789abcdef。
+    llm_description: Call ID to inspect.
+    form: llm
+extra:
+  python:
+    source: tools/deskfleet_get_call.py

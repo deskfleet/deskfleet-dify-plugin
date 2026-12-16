@@ -1,0 +1,73 @@
+identity:
+  name: deskfleet_send_turn
+  author: deskfleet
+  label:
+    en_US: Send Deskfleet Call turn
+    zh_Hans: 向 Deskfleet Call 发送消息
+description:
+  human:
+    en_US: Append a task or message to an existing Deskfleet Call, for follow-up questions or cross-check requests.
+    zh_Hans: 向已有 Deskfleet Call 追加任务或消息，用于追问或请求交叉验证。
+  llm: >-
+    Append a task or message to an existing Call and return the new turn. Use this after
+    deskfleet_create_call for follow-ups or to ask bots to cross-check answers; use
+    deskfleet_get_call to poll results. This tool does not create a Call. Sending the
+    same content twice creates two turns, so avoid blind retries.
+parameters:
+  - name: callId
+    type: string
+    required: true
+    label:
+      en_US: Call ID
+      zh_Hans: Call ID
+    human_description:
+      en_US: Call ID returned by deskfleet_create_call, for example call_0123456789abcdef0123456789abcdef.
+      zh_Hans: deskfleet_create_call 返回的 Call ID，例如 call_0123456789abcdef0123456789abcdef。
+    llm_description: Call ID returned by deskfleet_create_call or found in a previous turn response.
+    form: llm
+  - name: content
+    type: string
+    required: true
+    label:
+      en_US: Content
+      zh_Hans: 内容
+    human_description:
+      en_US: Turn instruction or message, 1-12000 characters. State the specific question, follow-up, or cross-check request.
+      zh_Hans: 本轮指令或消息，1-12000 个字符。写明具体问题、追问或交叉验证请求。
+    llm_description: Turn instruction or message, 1-12000 characters. State the specific question, follow-up, or cross-check request.
+    form: llm
+  - name: kind
+    type: select
+    required: false
+    label:
+      en_US: Kind
+      zh_Hans: 类型
+    human_description:
+      en_US: task creates work for the bots; message adds conversational context. Defaults to task.
+      zh_Hans: task 为机器人创建工作任务；message 仅补充对话上下文。默认为 task。
+    llm_description: task creates work for the bots; message adds conversational context. Defaults to task.
+    options:
+      - value: task
+        label:
+          en_US: task
+          zh_Hans: task
+      - value: message
+        label:
+          en_US: message
+          zh_Hans: message
+    default: task
+    form: llm
+  - name: targetRuntimeIds
+    type: string
+    required: false
+    label:
+      en_US: Target runtime IDs
+      zh_Hans: 目标机器人 Runtime ID
+    human_description:
+      en_US: Optional subset of runtime IDs already in this Call, separated by commas (up to 8). Leave empty to send the turn to every participant.
+      zh_Hans: 可选的机器人 runtime ID 子集（已在本次 Call 中），用逗号分隔（最多 8 个）。留空则发送给所有参与者。
+    llm_description: Comma-separated subset of runtime IDs already in this Call (up to 8). Omit to send the turn to every participant.
+    form: llm
+extra:
+  python:
+    source: tools/deskfleet_send_turn.py

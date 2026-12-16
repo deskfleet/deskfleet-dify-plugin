@@ -1,0 +1,32 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+
+# Tests, caches and local settings
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.*
+*.log
+
+# Editor and OS files
+.DS_Store
+.idea/
+.vscode/
+
+# Do not ship packaging metadata or built archives
+.difyignore
+.gitignore
+*.difypkg
