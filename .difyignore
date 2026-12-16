@@ -30,3 +30,6 @@ dist/
 .difyignore
 .gitignore
 *.difypkg
+
+# Repository license file is not needed at runtime
+LICENSE
