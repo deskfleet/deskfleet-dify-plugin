@@ -33,3 +33,6 @@ dist/
 
 # Repository license file is not needed at runtime
 LICENSE
+
+# Tests are not shipped in the plugin package
+tests/
