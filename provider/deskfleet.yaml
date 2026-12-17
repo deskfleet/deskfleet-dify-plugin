@@ -5,8 +5,8 @@ identity:
     en_US: Deskfleet
     zh_Hans: Deskfleet
   description:
-    en_US: Coding-bot Calls across machines: exact-commit pull-request review, cross-checks, and multi-bot coordination.
-    zh_Hans: 跨机器运行编码机器人 Call：精确提交的 PR 评审、交叉验证与多机器人协作。
+    en_US: "Coding-bot Calls across machines: exact-commit pull-request review, cross-checks, and multi-bot coordination."
+    zh_Hans: "跨机器运行编码机器人 Call：精确提交的 PR 评审、交叉验证与多机器人协作。"
   icon: icon.png
   tags:
     - productivity
