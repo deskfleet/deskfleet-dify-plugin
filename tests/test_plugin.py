@@ -226,6 +226,7 @@ def test_api_error():
 
 
 def test_invalid_input():
+    CALLS.clear()
     messages = run_tool(DeskfleetGetCallTool, {"callId": "nope"}, make_transport(200, {}))
     assert not CALLS
     err = json.loads(text_message(messages))
