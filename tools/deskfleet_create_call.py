@@ -4,12 +4,13 @@ import json
 from collections.abc import Generator
 from typing import Any
 
+from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
-from utils.base import DeskfleetTool, clean_text, parse_id_list
+from utils.base import DeskfleetMixin, clean_text, parse_id_list
 
 
-class DeskfleetCreateCallTool(DeskfleetTool):
+class DeskfleetCreateCallTool(DeskfleetMixin, Tool):
     def _invoke(self, tool_parameters: dict[str, Any]) -> Generator[ToolInvokeMessage, None, None]:
         title = clean_text(tool_parameters.get("title")) or ""
         objective = clean_text(tool_parameters.get("objective")) or ""
