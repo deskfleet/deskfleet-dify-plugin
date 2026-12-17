@@ -7,7 +7,6 @@ import re
 from collections.abc import Callable, Generator
 from typing import Any
 
-from dify_plugin import Tool
 from dify_plugin.entities.tool import ToolInvokeMessage
 
 from .deskfleet_client import DeskfleetClient, DeskfleetError, build_client
@@ -34,8 +33,15 @@ def clean_text(value: Any) -> str | None:
     return text or None
 
 
-class DeskfleetTool(Tool):
-    """Base class that turns Deskfleet API calls into Dify tool messages."""
+class DeskfleetMixin:
+    """Shared helper that turns Deskfleet API calls into Dify tool messages.
+
+    This deliberately does not subclass ``Tool``: the Dify plugin SDK loads each
+    ``tools/*.py`` module with ``load_single_subclass_from_source``, which counts
+    every ``Tool`` subclass present in the module namespace (including imports).
+    Keeping the helper as a mixin leaves exactly one ``Tool`` subclass per tool
+    module; concrete tools declare ``class X(DeskfleetMixin, Tool)``.
+    """
 
     def _run(self, action: Callable[[DeskfleetClient], dict[str, Any]]) -> Generator[ToolInvokeMessage, None, None]:
         credentials = self.runtime.credentials or {}
